@@ -85,7 +85,7 @@ fun LauncherRoot(
                     onRemoveMindful = viewModel::removeMindfulApp,
                     onSettingsClick = { currentScreen = Screen.Settings },
                     isFavorite = { packageName ->
-                        uiState.favoriteApps.any { it.packageName == packageName }
+                        uiState.favorites.contains(packageName)
                     },
                     isMindful = { packageName ->
                         uiState.mindfulApps.contains(packageName)

@@ -110,7 +110,7 @@ fun PauseScreen(
             Spacer(modifier = Modifier.height(Spacing12))
 
             StatsRow(
-                label = "",
+                label = "last opened",
                 value = lastOpened ?: "—"
             )
 

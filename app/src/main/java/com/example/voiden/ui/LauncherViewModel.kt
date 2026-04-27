@@ -36,6 +36,7 @@ private data class PermissionState(
 @Stable
 data class LauncherUiState(
     val searchQuery: String = "",
+    val favorites: Set<String> = emptySet(),
     val favoriteApps: List<AppInfo> = emptyList(),
     val otherApps: List<AppInfo> = emptyList(),
     val allApps: List<AppInfo> = emptyList(),
@@ -113,6 +114,7 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
 
         LauncherUiState(
             searchQuery = query,
+            favorites = favorites,
             favoriteApps = favoriteApps,
             otherApps = otherApps,
             allApps = sortedApps,
