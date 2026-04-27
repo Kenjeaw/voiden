@@ -26,13 +26,6 @@ import kotlinx.coroutines.launch
 import java.text.Collator
 import java.util.Locale
 
-private data class PermissionState(
-    val onboardingCompleted: Boolean,
-    val mindfulApps: Set<String>,
-    val usagePermissionGranted: Boolean,
-    val showPermissionPrompt: Boolean
-)
-
 @Stable
 data class LauncherUiState(
     val searchQuery: String = "",
@@ -93,37 +86,20 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             _usagePermissionGranted,
             _showPermissionPrompt
         ) { onboardingCompleted, mindfulApps, usagePermissionGranted, showPermissionPrompt ->
-            PermissionState(
-                onboardingCompleted,
-                mindfulApps,
-                usagePermissionGranted,
-                showPermissionPrompt
+            LauncherPermissionState(
+                onboardingCompleted = onboardingCompleted,
+                mindfulApps = mindfulApps,
+                usagePermissionGranted = usagePermissionGranted,
+                showPermissionPrompt = showPermissionPrompt
             )
         }
-    ) { sortedApps, query, favorites, visibleAppsSet, permState ->
-        val visibleApps = sortedApps.filter { it.packageName in visibleAppsSet }
-
-        val filteredApps = if (query.isBlank()) {
-            visibleApps
-        } else {
-            visibleApps.filter { it.label.contains(query, ignoreCase = true) }
-        }
-
-        val favoriteApps = filteredApps.filter { it.packageName in favorites }
-        val otherApps = filteredApps.filter { it.packageName !in favorites }
-
-        LauncherUiState(
-            searchQuery = query,
+    ) { sortedApps, query, favorites, visibleAppsSet, permissionState ->
+        mapLauncherUiState(
+            sortedApps = sortedApps,
+            query = query,
             favorites = favorites,
-            favoriteApps = favoriteApps,
-            otherApps = otherApps,
-            allApps = sortedApps,
             visibleAppsSet = visibleAppsSet,
-            mindfulApps = permState.mindfulApps,
-            usagePermissionGranted = permState.usagePermissionGranted,
-            showPermissionPrompt = permState.showPermissionPrompt,
-            onboardingCompleted = permState.onboardingCompleted,
-            isLoading = false
+            permissionState = permissionState
         )
     }.stateIn(
         scope = viewModelScope,
