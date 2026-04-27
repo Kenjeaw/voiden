@@ -29,8 +29,8 @@ import java.util.Locale
 private data class PermissionState(
     val onboardingCompleted: Boolean,
     val mindfulApps: Set<String>,
-    val permissionGranted: Boolean,
-    val showPrompt: Boolean
+    val usagePermissionGranted: Boolean,
+    val showPermissionPrompt: Boolean
 )
 
 @Stable
@@ -91,8 +91,13 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             preferencesRepository.mindfulAppsFlow,
             _usagePermissionGranted,
             _showPermissionPrompt
-        ) { onboarding, mindful, permGranted, showPrompt -> 
-            PermissionState(onboarding, mindful, permGranted, showPrompt)
+        ) { onboardingCompleted, mindfulApps, usagePermissionGranted, showPermissionPrompt ->
+            PermissionState(
+                onboardingCompleted,
+                mindfulApps,
+                usagePermissionGranted,
+                showPermissionPrompt
+            )
         }
     ) { sortedApps, query, favorites, visibleAppsSet, permState ->
         val visibleApps = sortedApps.filter { it.packageName in visibleAppsSet }
@@ -113,8 +118,8 @@ class LauncherViewModel(application: Application) : AndroidViewModel(application
             allApps = sortedApps,
             visibleAppsSet = visibleAppsSet,
             mindfulApps = permState.mindfulApps,
-            usagePermissionGranted = permState.permissionGranted,
-            showPermissionPrompt = permState.showPrompt,
+            usagePermissionGranted = permState.usagePermissionGranted,
+            showPermissionPrompt = permState.showPermissionPrompt,
             onboardingCompleted = permState.onboardingCompleted,
             isLoading = false
         )

@@ -13,10 +13,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import com.example.voiden.R
 import com.example.voiden.data.model.AppInfo
+import com.example.voiden.ui.theme.Spacing16
+import com.example.voiden.ui.theme.Spacing24
 
 @OptIn(ExperimentalFoundationApi::class)
 @Composable
@@ -34,7 +35,7 @@ fun AppRow(
                 onClick = onClick,
                 onLongClick = onLongClick
             )
-            .padding(horizontal = 24.dp, vertical = 16.dp),
+            .padding(horizontal = Spacing24, vertical = Spacing16),
         verticalAlignment = Alignment.CenterVertically
     ) {
         Text(
