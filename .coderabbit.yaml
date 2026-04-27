@@ -1,0 +1,16 @@
+reviews:
+  profile: chill
+  path_filters:
+    - "!**/build/**"
+    - "!**/.gradle/**"
+    - "!**/generated/**"
+    - "!**/intermediates/**"
+    - "!**/outputs/**"
+    - "!**/tmp/**"
+
+  path_instructions:
+    - path: "**/*"
+      instructions: >
+        Be concise. Skip minor style, formatting, and naming suggestions.
+        Report only high-confidence, actionable issues with clear evidence.
+        Avoid speculative or low-confidence flags.

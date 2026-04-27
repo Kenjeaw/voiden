@@ -20,8 +20,12 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.text.style.TextAlign
-import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import com.example.voiden.ui.theme.Spacing16
+import com.example.voiden.ui.theme.Spacing32
+import com.example.voiden.ui.theme.Spacing48
+import com.example.voiden.ui.theme.Spacing64
+import com.example.voiden.ui.theme.Spacing8
 
 @Composable
 fun OnboardingScreen(
@@ -34,7 +38,7 @@ fun OnboardingScreen(
         modifier = modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-            .padding(32.dp),
+            .padding(Spacing32),
         horizontalAlignment = Alignment.CenterHorizontally,
         verticalArrangement = Arrangement.Center
     ) {
@@ -46,7 +50,7 @@ fun OnboardingScreen(
             color = MaterialTheme.colorScheme.onBackground
         )
 
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(Spacing48))
 
         Text(
             text = "A minimal launcher for a calmer phone experience.",
@@ -55,7 +59,7 @@ fun OnboardingScreen(
             textAlign = TextAlign.Center
         )
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(Spacing16))
 
         Text(
             text = "No icons. No distractions. Just your apps, listed simply.",
@@ -64,7 +68,7 @@ fun OnboardingScreen(
             textAlign = TextAlign.Center
         )
 
-        Spacer(modifier = Modifier.height(64.dp))
+        Spacer(modifier = Modifier.height(Spacing64))
 
         Button(
             onClick = {
@@ -79,11 +83,11 @@ fun OnboardingScreen(
         ) {
             Text(
                 text = "Set as Default Launcher",
-                modifier = Modifier.padding(vertical = 8.dp)
+                modifier = Modifier.padding(vertical = Spacing8)
             )
         }
 
-        Spacer(modifier = Modifier.height(16.dp))
+        Spacer(modifier = Modifier.height(Spacing16))
 
         OutlinedButton(
             onClick = onComplete,
@@ -94,7 +98,7 @@ fun OnboardingScreen(
         ) {
             Text(
                 text = "Continue",
-                modifier = Modifier.padding(vertical = 8.dp)
+                modifier = Modifier.padding(vertical = Spacing8)
             )
         }
     }

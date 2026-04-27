@@ -1,19 +1,15 @@
 package com.example.voiden.ui.screens
 
 import androidx.compose.foundation.background
-import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
 import androidx.compose.material3.HorizontalDivider
-import androidx.compose.material3.Icon
-import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -21,17 +17,19 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.setValue
-import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.unit.dp
-import androidx.compose.ui.unit.sp
-import com.example.voiden.R
 import com.example.voiden.data.model.AppInfo
 import com.example.voiden.ui.LauncherUiState
 import com.example.voiden.ui.components.AppActionSheet
 import com.example.voiden.ui.components.AppRow
+import com.example.voiden.ui.components.LauncherTopBar
 import com.example.voiden.ui.components.SearchBar
+import com.example.voiden.ui.components.SectionHeader
+import com.example.voiden.ui.theme.Spacing16
+import com.example.voiden.ui.theme.Spacing24
+import com.example.voiden.ui.theme.Spacing32
+import com.example.voiden.ui.theme.Spacing48
+import com.example.voiden.ui.theme.Spacing8
 
 @Composable
 fun LauncherScreen(
@@ -56,32 +54,9 @@ fun LauncherScreen(
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
     ) {
-        Spacer(modifier = Modifier.height(48.dp))
+        Spacer(modifier = Modifier.height(Spacing48))
 
-        Box(
-            modifier = Modifier
-                .fillMaxWidth()
-                .padding(horizontal = 16.dp)
-        ) {
-            Text(
-                text = "VOIDEN",
-                style = MaterialTheme.typography.headlineMedium.copy(
-                    letterSpacing = 4.sp
-                ),
-                color = MaterialTheme.colorScheme.onBackground,
-                modifier = Modifier.align(Alignment.CenterStart)
-            )
-            IconButton(
-                onClick = onSettingsClick,
-                modifier = Modifier.align(Alignment.CenterEnd)
-            ) {
-                Icon(
-                    painter = painterResource(id = R.drawable.ic_settings),
-                    contentDescription = "Settings",
-                    tint = MaterialTheme.colorScheme.onSurfaceVariant
-                )
-            }
-        }
+        LauncherTopBar(onSettingsClick = onSettingsClick)
 
         SearchBar(
             query = searchQuery,
@@ -90,7 +65,7 @@ fun LauncherScreen(
 
         LazyColumn(
             modifier = Modifier.fillMaxSize(),
-            contentPadding = PaddingValues(bottom = 32.dp)
+            contentPadding = PaddingValues(bottom = Spacing32)
         ) {
             if (uiState.favoriteApps.isNotEmpty() && searchQuery.isBlank()) {
                 item {
@@ -109,7 +84,7 @@ fun LauncherScreen(
                 }
                 item {
                     HorizontalDivider(
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 8.dp),
+                        modifier = Modifier.padding(horizontal = Spacing24, vertical = Spacing8),
                         color = MaterialTheme.colorScheme.outline
                     )
                 }
@@ -121,7 +96,7 @@ fun LauncherScreen(
                         text = "No apps added yet.\nGo to Settings to add apps.",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 32.dp)
+                        modifier = Modifier.padding(horizontal = Spacing24, vertical = Spacing32)
                     )
                 }
             } else if (uiState.favoriteApps.isEmpty() && searchQuery.isBlank()) {
@@ -130,7 +105,7 @@ fun LauncherScreen(
                         text = "Long-press an app to add it to Favorites",
                         style = MaterialTheme.typography.bodyMedium,
                         color = MaterialTheme.colorScheme.onSurfaceVariant,
-                        modifier = Modifier.padding(horizontal = 24.dp, vertical = 16.dp)
+                        modifier = Modifier.padding(horizontal = Spacing24, vertical = Spacing16)
                     )
                 }
             }
@@ -178,14 +153,4 @@ fun LauncherScreen(
             onRemove = { onRemoveApp(app.packageName) }
         )
     }
-}
-
-@Composable
-private fun SectionHeader(title: String) {
-    Text(
-        text = title,
-        style = MaterialTheme.typography.labelLarge,
-        color = MaterialTheme.colorScheme.onSurfaceVariant,
-        modifier = Modifier.padding(horizontal = 24.dp, vertical = 12.dp)
-    )
 }
