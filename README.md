@@ -67,7 +67,8 @@ app/src/main/java/com/example/voiden/
 
 Key areas:
 
-- `MainActivity` handles launcher navigation and permission refresh
+- `MainActivity` wires the launcher root into the app theme
+- `LauncherRoot` coordinates launcher navigation, permission refresh, and screen selection
 - `PauseScreenActivity` handles the mindful pause experience
 - `LauncherViewModel` coordinates app state, favorites, visible apps, and mindful state
 - `PreferencesRepository` stores app preferences and daily counters in DataStore
